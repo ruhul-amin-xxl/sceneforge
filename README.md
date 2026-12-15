@@ -76,7 +76,9 @@ style) and a gallery thumbnail:
 <a href="examples/styles/gradientpop.mp4"><img src="examples/gallery/gradientpop.jpg" width="320" alt="Gradient Pop"></a>
 <a href="examples/styles/neonpop.mp4"><img src="examples/gallery/neonpop.jpg" width="320" alt="Neon Pop"></a>
 
-*Click a style to watch its example video.
+*Click a style to watch its example video.*
+
+</div>
 
 ### Watch the style examples
 
@@ -117,9 +119,6 @@ https://github.com/user-attachments/assets/cae3fbb4-9008-4297-a4de-1ed3095cd88e
 **neonpop** - Neon x Gradient Pop mix: cyberpunk glow, scanlines and starfield over a sunset gradient with confetti shapes and bold pop type.
 
 https://github.com/user-attachments/assets/cddf5c81-0dab-478b-98ec-20073613d83a
-*
-
-</div>
 
 Scene types are inferred from each sentence — `title`, `stat` (animated
 counter in a progress ring), `comparison` (sliding VS cards), `list`
