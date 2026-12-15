@@ -1,0 +1,38 @@
+name: Unpack SceneForge
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack archive
+        run: |
+          set -eux
+          rm -rf /tmp/unpack /tmp/root
+          mkdir -p /tmp/unpack /tmp/root
+          unzip -o sceneforge.zip -d /tmp/unpack
+          rm -rf /tmp/unpack/__MACOSX
+          find /tmp/unpack -name .DS_Store -delete
+          if [ ! -f /tmp/unpack/README.md ]; then
+            inner="$(find /tmp/unpack -mindepth 2 -maxdepth 2 -name README.md -print -quit)"
+            if [ -n "$inner" ]; then
+              src="$(dirname "$inner")"
+              cp -a "$src"/. /tmp/root/
+            else
+              cp -a /tmp/unpack/. /tmp/root/
+            fi
+          else
+            cp -a /tmp/unpack/. /tmp/root/
+          fi
+          ls -la /tmp/root
+          cp -a /tmp/root/. .
+          rm -f sceneforge.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "SceneForge 1.0.0: sentence-synced explainer videos in pure Python"
+          git push
