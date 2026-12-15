@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 — 2026-12-15
+
+### Added
+- **New mixed style `neonpop` (9 total):** Neon × Gradient Pop —
+  cyberpunk glow grid, scanlines, starfield and horizon bloom over a
+  sunset violet-to-coral gradient with pop confetti and rings, bold
+  display type, yellow karaoke highlight. Aliases: `neon-pop`, `mix`,
+  `sunsetneon`. Example video + gallery thumbnail included.
+
 ## 2.0.0 — 2026-12-15
 
 The polish release: richer motion, three new styles, and a showcase

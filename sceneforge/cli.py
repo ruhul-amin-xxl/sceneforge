@@ -96,7 +96,7 @@ def main(argv=None):
     r.add_argument("--scenes", type=int, default=8)
     r.add_argument("--title")
     r.add_argument("--style", default="vox",
-                   choices=sorted(STYLES) + ["dark", "pop", "news", "cyberpunk"])
+                   choices=sorted(STYLES) + ["dark", "pop", "news", "cyberpunk", "mix"])
     r.add_argument("--preset", default="1080p", choices=sorted(PRESETS))
     r.add_argument("--out", default="sceneforge-out.mp4")
     r.add_argument("--tts", action="store_true",

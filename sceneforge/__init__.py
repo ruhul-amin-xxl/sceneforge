@@ -10,7 +10,7 @@ from .render import (TRANSITIONS, apply_transition, make_thumbnail,
 from .script import llm_prompt, parse_script, topic_outline
 from .styles import STYLES, get_style
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 __all__ = ["STYLES", "get_style", "parse_script", "topic_outline",
            "llm_prompt", "render_video", "render_frame", "make_thumbnail",
            "apply_transition", "TRANSITIONS", "__version__"]

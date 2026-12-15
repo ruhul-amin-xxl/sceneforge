@@ -19,7 +19,7 @@ class Style:
     caption_bg: tuple
     caption_ink: tuple
     caption_highlight: tuple
-    texture: str  # halftone|paper|grid|plain|board|neon|newsprint|pop
+    texture: str  # halftone|paper|grid|plain|board|neon|newsprint|pop|neonpop
     headline_font: str  # display|sans|serif|mono|condensed
     bg2: tuple = ()  # gradient end colour (defaults to bg)
     dark: bool = False
@@ -78,6 +78,13 @@ STYLES = {
         accent2=(20, 20, 40), caption_bg=(20, 16, 48),
         caption_ink=(255, 255, 255), caption_highlight=(255, 219, 38),
         texture="pop", headline_font="display", dark=True),
+    # Neon x Gradient Pop mix: cyberpunk glow over a sunset gradient.
+    "neonpop": Style(
+        name="neonpop", bg=(24, 6, 52), bg2=(255, 94, 77),
+        panel=(32, 12, 58), ink=(255, 248, 255), accent=(0, 255, 200),
+        accent2=(255, 45, 149), caption_bg=(18, 6, 40),
+        caption_ink=(255, 248, 255), caption_highlight=(255, 219, 38),
+        texture="neonpop", headline_font="display", dark=True),
 }
 
 
@@ -87,7 +94,9 @@ def get_style(name: str) -> Style:
                "board": "whiteboard", "stick": "stickman",
                "news": "newspaper", "paper": "newspaper",
                "pop": "gradientpop", "gradient": "gradientpop",
-               "cyberpunk": "neon", "glow": "neon"}
+               "cyberpunk": "neon", "glow": "neon",
+               "neonpop": "neonpop", "mix": "neonpop",
+               "sunsetneon": "neonpop"}
     key = aliases.get(key, key)
     if key not in STYLES:
         raise ValueError(

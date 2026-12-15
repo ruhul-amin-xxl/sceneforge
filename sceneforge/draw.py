@@ -179,9 +179,9 @@ def background(style, w, h, seed=7, t=0.0):
         d.polygon(pts, fill=with_alpha(style.accent, 255))
         d.line(pts[:-2], fill=with_alpha(style.accent2, 255),
                width=max(3, h // 220))
-    elif tex in ("grid", "neon"):
+    elif tex in ("grid", "neon", "neonpop"):
         step = max(34, w // 34)
-        glow = 46 if tex == "neon" else 30
+        glow = 46 if tex in ("neon", "neonpop") else 30
         for x in range(0, w, step):
             d.line([x, 0, x, h], fill=with_alpha(style.accent, glow), width=1)
         for y in range(0, h, step):
@@ -192,7 +192,7 @@ def background(style, w, h, seed=7, t=0.0):
             a = int(70 * (1 - i / 28))
             d.line([0, horizon + i * 3, w, horizon + i * 3],
                    fill=with_alpha(style.accent2, a), width=3)
-        if tex == "neon":
+        if tex in ("neon", "neonpop"):
             for y in range(0, h, 6):
                 d.line([0, y, w, y], fill=(0, 0, 0, 26), width=1)
             for _ in range(140):
@@ -200,6 +200,31 @@ def background(style, w, h, seed=7, t=0.0):
                 r = rng.uniform(0.8, 2.4)
                 d.ellipse([x - r, y - r, x + r, y + r],
                           fill=(255, 255, 255, rng.randint(70, 200)))
+        if tex == "neonpop":
+            # Gradient-pop confetti + rings over the neon grid.
+            for _ in range(90):
+                x, y = rng.uniform(0, w), rng.uniform(0, h)
+                r = rng.uniform(4, 16)
+                col = rng.choice([style.accent, (255, 219, 38),
+                                  (255, 255, 255), style.accent2])
+                a = rng.randint(60, 150)
+                shape = rng.randint(0, 2)
+                if shape == 0:
+                    d.ellipse([x - r, y - r, x + r, y + r],
+                              fill=with_alpha(col, a))
+                elif shape == 1:
+                    d.rounded_rectangle(
+                        [x - r, y - r / 2, x + r, y + r / 2],
+                        radius=max(1, int(r / 2) - 1),
+                        fill=with_alpha(col, a))
+                else:
+                    d.polygon([(x, y - r), (x + r, y + r), (x - r, y + r)],
+                              fill=with_alpha(col, a))
+            for i in range(3):
+                r = max(w, h) * (0.30 + i * 0.13)
+                d.ellipse([w * 1.02 - r, -r * 0.55, w * 1.02 + r, r * 0.45],
+                          outline=(255, 255, 255, 70),
+                          width=max(3, w // 320))
     elif tex == "newsprint":
         # Broadsheet columns + rules + halftone corner.
         margin = int(w * 0.045)

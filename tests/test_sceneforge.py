@@ -59,11 +59,13 @@ def test_llm_prompt_mentions_json():
 def test_styles_and_aliases():
     assert set(STYLES) == {"vox", "stickman", "minimal", "darktech",
                            "whiteboard", "neon", "newspaper",
-                           "gradientpop"}
+                           "gradientpop", "neonpop"}
     assert get_style("dark").name == "darktech"
     assert get_style("pop").name == "gradientpop"
     assert get_style("news").name == "newspaper"
     assert get_style("cyberpunk").name == "neon"
+    assert get_style("neon-pop").name == "neonpop"
+    assert get_style("mix").name == "neonpop"
     try:
         get_style("nope")
         raise AssertionError("should raise")
@@ -156,8 +158,25 @@ def test_chart_and_quote_kinds_render():
 def test_thumbnails_all_styles():
     for style_name in STYLES:
         img = make_thumbnail("SCENEFORGE 2.0 IS HERE", style_name,
-                             subtitle="8 styles, zero dollars")
+                             subtitle="9 styles, zero dollars")
         assert img.size == (1280, 720)
+
+
+
+def test_neonpop_mixes_neon_and_gradientpop():
+    style = get_style("neonpop")
+    assert style.texture == "neonpop" and style.dark
+    # Sunset gradient end (gradientpop) + neon mint/pink accents.
+    assert style.gradient_end[0] > 200 and style.gradient_end[1] < 130
+    assert style.accent == get_style("neon").accent
+    assert style.accent2 == get_style("neon").accent2
+    _, scenes = parse_script("Neon meets sunset pop in one style.")
+    scenes[0].duration = 3.0
+    img = render_frame(scenes[0], style, (640, 360), t=1.0)
+    assert img.size == (640, 360)
+    # Background is not flat: gradient + confetti/grid variation.
+    colours = img.convert("RGB").getcolors(maxcolors=1000000)
+    assert colours is None or len(colours) > 200
 
 
 if __name__ == "__main__":
