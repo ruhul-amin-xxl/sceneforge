@@ -14,6 +14,8 @@ ends. No browser, no image model, no paid API, no stock footage.
 
 [![SceneForge 2.0 showcase](examples/thumbnail.jpg)](examples/sample.mp4)
 
+https://github.com/user-attachments/assets/02dbf681-a714-47fb-a4cf-6788d36faa19
+
 ▶️ **[Watch the showcase](examples/sample.mp4)** — a 50-second video *about
 SceneForge, made with SceneForge* (Vox style, voiceover, karaoke captions,
 −14.4 LUFS). Vertical version: [`examples/sample-shorts.mp4`](examples/sample-shorts.mp4)
@@ -74,7 +76,48 @@ style) and a gallery thumbnail:
 <a href="examples/styles/gradientpop.mp4"><img src="examples/gallery/gradientpop.jpg" width="320" alt="Gradient Pop"></a>
 <a href="examples/styles/neonpop.mp4"><img src="examples/gallery/neonpop.jpg" width="320" alt="Neon Pop"></a>
 
-*Click a style to watch its example video.*
+*Click a style to watch its example video.
+
+### Watch the style examples
+
+Playable inline - the same showcase script rendered in each of the nine styles:
+
+**vox** - Paper-collage halftone, yellow highlight headlines, torn-paper strip.
+
+https://github.com/user-attachments/assets/cba7c255-4f08-4538-b1fa-77dbe949a165
+
+**stickman** - Animated stick figure (12 poses) on clean white.
+
+https://github.com/user-attachments/assets/3fa1ea54-9358-44c4-b582-6888963daab7
+
+**minimal** - Editorial serif, calm blue/green, paper grain.
+
+https://github.com/user-attachments/assets/b30ade2e-6fa1-4317-8807-d49ee3a31537
+
+**darktech** - Neon grid, mono type, glowing accents.
+
+https://github.com/user-attachments/assets/2be354b6-729c-4696-9e2f-2383db98a23f
+
+**whiteboard** - Marker-board frame, red/blue ink, faint grid.
+
+https://github.com/user-attachments/assets/fa2447ce-f7eb-4689-a92d-7db20297ec05
+
+**neon** - Cyberpunk glow, scanlines, starfield, horizon bloom.
+
+https://github.com/user-attachments/assets/6275e6bf-af64-44b4-bc45-d79a5ba06338
+
+**newspaper** - Broadsheet columns, rules, serif display, halftone corner.
+
+https://github.com/user-attachments/assets/9844f325-f609-41d2-a0ca-8caeddfb9432
+
+**gradientpop** - Sunset gradient, confetti shapes, bold pop type.
+
+https://github.com/user-attachments/assets/cae3fbb4-9008-4297-a4de-1ed3095cd88e
+
+**neonpop** - Neon x Gradient Pop mix: cyberpunk glow, scanlines and starfield over a sunset gradient with confetti shapes and bold pop type.
+
+https://github.com/user-attachments/assets/cddf5c81-0dab-478b-98ec-20073613d83a
+*
 
 </div>
 
