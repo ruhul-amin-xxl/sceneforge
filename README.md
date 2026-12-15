@@ -1,13 +1,25 @@
 # SceneForge
 
+<div align="center">
+
 **Sentence-synced explainer videos, rendered in pure Python.**
 One scene per narration sentence — the cut lands exactly when the sentence
 ends. No browser, no image model, no paid API, no stock footage.
 
-![Sample thumbnail](examples/thumbnail.jpg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+[![Styles: 8](https://img.shields.io/badge/styles-8-ff2d95.svg)](#styles)
+[![Cost: $0](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#why-sceneforge)
+[![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen.svg)](tests/test_sceneforge.py)
 
-▶️ Sample render: [`examples/sample.mp4`](examples/sample.mp4) (35s, Vox style,
-real voiceover, karaoke captions, −14.6 LUFS)
+[![SceneForge 2.0 showcase](examples/thumbnail.jpg)](examples/sample.mp4)
+
+▶️ **[Watch the showcase](examples/sample.mp4)** — a 50-second video *about
+SceneForge, made with SceneForge* (Vox style, voiceover, karaoke captions,
+−14.4 LUFS). Vertical version: [`examples/sample-shorts.mp4`](examples/sample-shorts.mp4)
+(Gradient Pop, 9:16).
+
+</div>
 
 ## Why SceneForge?
 
@@ -20,29 +32,59 @@ kept the ideas that matter, in one dependency-light package:
 |---|---|---|
 | Render engine | Python + Pillow + ffmpeg | Headless Chrome / Remotion / cloud |
 | Works offline | ✅ fully | ❌ often needs APIs |
-| Cost per video | $0 | API credits / subscriptions |
+| Cost per video | **$0** | API credits / subscriptions |
 | Sentence-synced cuts | ✅ scene ends with the sentence | ⚠️ varies |
-| Styles | 5 built in (below) | 1 style per repo, usually |
-| Captions | Karaoke word highlight, bottom-anchored | Burned-in, static |
+| Styles | **8 built in** (below) | 1 style per repo, usually |
+| Motion | Eased entrances, transitions, counters, charts | ⚠️ varies |
+| Captions | Karaoke word highlight, bottom pill | Burned-in, static |
 | Shorts (9:16) + 16:9 + square | ✅ presets | ⚠️ often 16:9 only |
 | Loudness | Two-pass loudnorm to −14 LUFS | Manual |
 | Music bed | Built-in generated synth pad | Bring your own |
-| Thumbnail | Generated in-style | Separate tool |
+| Thumbnail | Generated in-style, bold display type | Separate tool |
 | Script from topic | Offline outline + LLM prompt export | LLM required |
-| Tests | ✅ included | Rare |
+| Tests | ✅ 17 included | Rare |
 
 ## Styles
 
-- **vox** — paper-collage halftone, yellow highlight headlines, red accents
-- **stickman** — animated stick figure (point, think, shrug, celebrate,
-  explain, wave) on clean white
-- **minimal** — editorial serif, calm blue/green
-- **darktech** — neon grid, mono type, glowing accents
-- **whiteboard** — marker-board frame, red/blue ink
+Eight styles, each with its own palette, gradient, texture and typography.
+Every style has a playable example video (about SceneForge, made with that
+style) and a gallery thumbnail:
 
-Scene types are inferred from each sentence — `stat` (big number),
-`comparison` (VS panels), `list` (numbered reveal), `chart` (animated bars),
-`quote`, `stickman`, `headline` — or set explicitly in JSON.
+| Style | Look | Example |
+|---|---|---|
+| **vox** | Paper-collage halftone, yellow highlight headlines, torn-paper strip | [▶ vox.mp4](examples/styles/vox.mp4) |
+| **stickman** | Animated stick figure (12 poses) on clean white | [▶ stickman.mp4](examples/styles/stickman.mp4) |
+| **minimal** | Editorial serif, calm blue/green, paper grain | [▶ minimal.mp4](examples/styles/minimal.mp4) |
+| **darktech** | Neon grid, mono type, glowing accents | [▶ darktech.mp4](examples/styles/darktech.mp4) |
+| **whiteboard** | Marker-board frame, red/blue ink, faint grid | [▶ whiteboard.mp4](examples/styles/whiteboard.mp4) |
+| **neon** | Cyberpunk glow, scanlines, starfield, horizon bloom | [▶ neon.mp4](examples/styles/neon.mp4) |
+| **newspaper** | Broadsheet columns, rules, serif display, halftone corner | [▶ newspaper.mp4](examples/styles/newspaper.mp4) |
+| **gradientpop** | Sunset gradient, confetti shapes, bold pop type | [▶ gradientpop.mp4](examples/styles/gradientpop.mp4) |
+
+<div align="center">
+
+<a href="examples/styles/vox.mp4"><img src="examples/gallery/vox.jpg" width="320" alt="Vox"></a>
+<a href="examples/styles/stickman.mp4"><img src="examples/gallery/stickman.jpg" width="320" alt="Stickman"></a>
+<a href="examples/styles/minimal.mp4"><img src="examples/gallery/minimal.jpg" width="320" alt="Minimal"></a>
+<a href="examples/styles/darktech.mp4"><img src="examples/gallery/darktech.jpg" width="320" alt="Dark Tech"></a>
+<a href="examples/styles/whiteboard.mp4"><img src="examples/gallery/whiteboard.jpg" width="320" alt="Whiteboard"></a>
+<a href="examples/styles/neon.mp4"><img src="examples/gallery/neon.jpg" width="320" alt="Neon"></a>
+<a href="examples/styles/newspaper.mp4"><img src="examples/gallery/newspaper.jpg" width="320" alt="Newspaper"></a>
+<a href="examples/styles/gradientpop.mp4"><img src="examples/gallery/gradientpop.jpg" width="320" alt="Gradient Pop"></a>
+
+*Click a style to watch its example video.*
+
+</div>
+
+Scene types are inferred from each sentence — `title`, `stat` (animated
+counter in a progress ring), `comparison` (sliding VS cards), `list`
+(checklist cards with self-drawing checkmarks), `chart` (animated bars or
+self-drawing line), `quote` (quote card + attribution), `stickman`
+(12 poses: point, think, idea, shrug, celebrate, explain, walk, wave,
+jump, run, facepalm, bow), `headline` — or set explicitly in JSON.
+Scenes hand over with `fade`, `wipe`, `slide` or `cut` transitions that
+never stretch a sentence, and every frame carries a chapter chip
+(`03 / 09`) and a progress bar.
 
 ## Quickstart
 
@@ -56,8 +98,9 @@ pip install "sceneforge[tts]"     # optional voiceover
 # Script file -> video with voiceover
 sceneforge render script.txt --style vox --preset 1080p --tts --thumbnail
 
-# JSON script (full control per scene) -> Shorts
-sceneforge render examples/gta6-no-pc.json --style stickman --preset shorts --tts
+# JSON script (full control per scene) -> Shorts, slide transitions
+sceneforge render examples/sceneforge-showcase.json --style neon \
+    --preset shorts --tts --transition slide
 
 # Topic -> offline outline script -> video
 sceneforge render --topic "why the sky is blue" --style darktech --out sky.mp4
@@ -67,6 +110,9 @@ sceneforge prompt "the history of money" --minutes 8
 
 # Thumbnail only
 sceneforge thumbnail "GTA 6 HAS NO PC VERSION" --style vox --subtitle "the honest truth"
+
+# List styles
+sceneforge styles
 ```
 
 Bring your own voiceover instead of TTS: `--audio voiceover.mp3`.
@@ -92,8 +138,16 @@ Or JSON for per-scene control:
     "headline": "WHY CONSOLES FIRST", "kind": "comparison",
     "data": {"left": "CONSOLE FIRST", "right": "PC LATER"}},
    {"text": "Unofficial builds run at 20 to 40 fps.",
-    "kind": "stat", "data": {"stat": "20-40 FPS"}}]}
+    "kind": "stat", "data": {"stat": "20-40 FPS"}},
+   {"text": "Views grew every week.", "kind": "chart",
+    "data": {"chart": "line", "values": [3, 7, 12, 21],
+             "labels": ["W1", "W2", "W3", "W4"]}}]}
 ```
+
+The showcase script that produced the sample videos above is
+[`examples/sceneforge-showcase.json`](examples/sceneforge-showcase.json);
+a gaming example lives in
+[`examples/gta6-no-pc.json`](examples/gta6-no-pc.json).
 
 ## Python API
 
@@ -101,8 +155,9 @@ Or JSON for per-scene control:
 from sceneforge import parse_script, render_video, make_thumbnail
 
 title, scenes = parse_script(open("script.json").read())
-render_video(scenes, "out.mp4", style_name="vox", preset="shorts")
-make_thumbnail(title, "vox").save("thumb.jpg")
+render_video(scenes, "out.mp4", style_name="neon", preset="shorts",
+             transition="wipe")
+make_thumbnail(title, "neon").save("thumb.jpg")
 ```
 
 ## How it works
@@ -111,8 +166,12 @@ make_thumbnail(title, "vox").save("thumb.jpg")
 2. **Time** — with TTS, each sentence is synthesized separately and its
    measured duration drives the cut (plus a 0.18s breath). No dead air,
    no scene outliving its sentence.
-3. **Draw** — every frame is original Pillow code: halftone textures,
-   animated stick figure, growing VS panels, bar charts, karaoke captions.
+3. **Draw** — every frame is original Pillow code: gradient + texture
+   backgrounds (halftone, grid, newsprint, confetti, scanlines), soft
+   shadows, rounded cards, eased entrances (slide / fade / pop / bounce),
+   animated counters, bar + line charts, a 12-pose stick figure, and
+   karaoke captions in a bottom pill. Backgrounds and cards are cached,
+   so rendering runs several times faster than real time.
 4. **Assemble** — frames pipe into ffmpeg; voice + generated synth pad are
    compressed and two-pass loudnormed to −14 LUFS (YouTube standard).
 
@@ -145,4 +204,4 @@ is original; no code or assets were copied):
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Changes: [CHANGELOG.md](CHANGELOG.md).

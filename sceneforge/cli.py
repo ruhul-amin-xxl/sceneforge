@@ -15,8 +15,8 @@ import subprocess
 import sys
 import tempfile
 
-from .render import (PRESETS, audio_duration, estimate_duration,
-                     make_thumbnail, render_video)
+from .render import (PRESETS, TRANSITIONS, audio_duration,
+                     estimate_duration, make_thumbnail, render_video)
 from .script import llm_prompt, parse_script, topic_outline
 from .styles import STYLES
 
@@ -75,7 +75,7 @@ def cmd_render(args):
     render_video(scenes, args.out, style_name=args.style,
                  preset=args.preset, fps=args.fps,
                  audio_path=audio_path, music=not args.no_music,
-                 crf=args.crf)
+                 crf=args.crf, transition=args.transition)
     total = sum(s.duration for s in scenes)
     print(f"Rendered {args.out}  ({len(scenes)} scenes, {total:.1f}s, "
           f"{args.style}, {args.preset})")
@@ -96,7 +96,7 @@ def main(argv=None):
     r.add_argument("--scenes", type=int, default=8)
     r.add_argument("--title")
     r.add_argument("--style", default="vox",
-                   choices=sorted(STYLES) + ["dark"])
+                   choices=sorted(STYLES) + ["dark", "pop", "news", "cyberpunk"])
     r.add_argument("--preset", default="1080p", choices=sorted(PRESETS))
     r.add_argument("--out", default="sceneforge-out.mp4")
     r.add_argument("--tts", action="store_true",
@@ -108,6 +108,8 @@ def main(argv=None):
     r.add_argument("--crf", type=int, default=18)
     r.add_argument("--no-music", action="store_true")
     r.add_argument("--thumbnail", action="store_true")
+    r.add_argument("--transition", default="fade", choices=list(TRANSITIONS),
+                   help="Scene transition: fade, wipe, slide or cut")
     r.set_defaults(func=cmd_render)
 
     p = sub.add_parser("prompt", help="Print an LLM prompt for a script")

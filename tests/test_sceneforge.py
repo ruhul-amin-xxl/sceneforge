@@ -4,8 +4,9 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sceneforge.render import (estimate_duration, make_thumbnail,
-                               render_frame)
+from sceneforge.draw import POSES, animated_stat, ease_out_back
+from sceneforge.render import (apply_transition, estimate_duration,
+                               make_thumbnail, render_frame)
 from sceneforge.script import (infer_kind, llm_prompt, make_headline,
                                parse_script, split_sentences, topic_outline)
 from sceneforge.styles import STYLES, get_style
@@ -57,8 +58,12 @@ def test_llm_prompt_mentions_json():
 
 def test_styles_and_aliases():
     assert set(STYLES) == {"vox", "stickman", "minimal", "darktech",
-                           "whiteboard"}
+                           "whiteboard", "neon", "newspaper",
+                           "gradientpop"}
     assert get_style("dark").name == "darktech"
+    assert get_style("pop").name == "gradientpop"
+    assert get_style("news").name == "newspaper"
+    assert get_style("cyberpunk").name == "neon"
     try:
         get_style("nope")
         raise AssertionError("should raise")
@@ -90,6 +95,69 @@ def test_thumbnail():
     img = make_thumbnail("GTA 6 HAS NO PC VERSION", "vox",
                          subtitle="the honest truth")
     assert img.size == (1280, 720)
+
+def test_animated_stat_counts_up():
+    assert animated_stat("60M COPIES", 0.0) == "0M COPIES"
+    assert animated_stat("60M COPIES", 1.0) == "60M COPIES"
+    mid = animated_stat("60M COPIES", 0.5)
+    assert 0 < int(mid.split("M")[0]) < 60
+    assert animated_stat("$3.79B", 1.0) == "$3.79B"
+    assert animated_stat("NO NUMBER", 0.5) == "NO NUMBER"
+
+
+def test_easing_endpoints():
+    assert ease_out_back(0.0) == 0.0
+    assert abs(ease_out_back(1.0) - 1.0) < 1e-9
+    assert ease_out_back(0.7) > 1.0  # overshoot
+
+
+def test_transitions():
+    from PIL import Image
+    a = Image.new("RGB", (64, 36), (255, 0, 0))
+    b = Image.new("RGB", (64, 36), (0, 0, 255))
+    for kind in ("fade", "wipe", "slide", "cut"):
+        out = apply_transition(a, b, kind, 0.5)
+        assert out.size == (64, 36)
+    assert apply_transition(a, b, "fade", 1.0).getpixel((0, 0)) == (0, 0, 255)
+    assert apply_transition(None, b, "fade", 0.5) is b
+
+
+def test_all_poses_render():
+    _, scenes = parse_script("A plain closing sentence for the video.")
+    scene = scenes[0]
+    scene.kind = "stickman"
+    scene.duration = 3.0
+    for pose in POSES:
+        scene.pose = pose
+        img = render_frame(scene, get_style("stickman"), (480, 270), t=1.2)
+        assert img.size == (480, 270)
+
+
+def test_chart_and_quote_kinds_render():
+    doc = json.dumps({"title": "T", "scenes": [
+        {"text": "Views grew every single week.", "kind": "chart",
+         "headline": "GROWTH",
+         "data": {"values": [3, 7, 12, 21], "labels": ["W1", "W2", "W3", "W4"]}},
+        {"text": "Views grew every single week.", "kind": "chart",
+         "headline": "GROWTH",
+         "data": {"chart": "line", "values": [3, 7, 12, 21],
+                  "labels": ["W1", "W2", "W3", "W4"]}},
+        {"text": "Every frame is code.", "kind": "quote",
+         "headline": "EVERY FRAME IS CODE",
+         "data": {"attribution": "SceneForge"}}]})
+    _, scenes = parse_script(doc)
+    for style_name in STYLES:
+        for scene in scenes:
+            scene.duration = 3.0
+            img = render_frame(scene, get_style(style_name), (640, 360), t=1.5)
+            assert img.size == (640, 360)
+
+
+def test_thumbnails_all_styles():
+    for style_name in STYLES:
+        img = make_thumbnail("SCENEFORGE 2.0 IS HERE", style_name,
+                             subtitle="8 styles, zero dollars")
+        assert img.size == (1280, 720)
 
 
 if __name__ == "__main__":

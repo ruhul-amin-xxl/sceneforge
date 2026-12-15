@@ -1,8 +1,9 @@
 """Visual style definitions for SceneForge.
 
-Each style is a palette + texture recipe. Styles are inspired by common
-explainer-video looks (paper collage, stickman, minimal editorial, dark
-tech, whiteboard) but every drawing routine is original code.
+Each style is a palette + gradient + texture recipe. Styles are inspired
+by common explainer-video looks (paper collage, stickman, editorial,
+dark tech, whiteboard, neon, broadsheet newspaper, gradient pop) but
+every drawing routine is original code.
 """
 from dataclasses import dataclass
 
@@ -18,48 +19,75 @@ class Style:
     caption_bg: tuple
     caption_ink: tuple
     caption_highlight: tuple
-    texture: str  # halftone | paper | grid | plain | board
-    headline_font: str  # sans | serif | mono
+    texture: str  # halftone|paper|grid|plain|board|neon|newsprint|pop
+    headline_font: str  # display|sans|serif|mono|condensed
+    bg2: tuple = ()  # gradient end colour (defaults to bg)
+    dark: bool = False
+
+    @property
+    def gradient_end(self):
+        return self.bg2 or self.bg
 
 
 STYLES = {
     "vox": Style(
-        name="vox", bg=(243, 236, 220), panel=(255, 253, 247),
-        ink=(24, 24, 28), accent=(255, 219, 38), accent2=(214, 48, 49),
-        caption_bg=(24, 24, 28), caption_ink=(255, 253, 247),
-        caption_highlight=(255, 219, 38), texture="halftone",
-        headline_font="sans"),
+        name="vox", bg=(246, 238, 219), bg2=(232, 214, 178),
+        panel=(255, 253, 247), ink=(24, 24, 28), accent=(255, 219, 38),
+        accent2=(214, 48, 49), caption_bg=(24, 24, 28),
+        caption_ink=(255, 253, 247), caption_highlight=(255, 219, 38),
+        texture="halftone", headline_font="display"),
     "stickman": Style(
-        name="stickman", bg=(250, 250, 248), panel=(255, 255, 255),
-        ink=(30, 30, 34), accent=(255, 209, 102), accent2=(239, 71, 111),
-        caption_bg=(30, 30, 34), caption_ink=(255, 255, 255),
-        caption_highlight=(255, 209, 102), texture="plain",
-        headline_font="sans"),
+        name="stickman", bg=(250, 250, 248), bg2=(238, 242, 245),
+        panel=(255, 255, 255), ink=(30, 30, 34), accent=(255, 209, 102),
+        accent2=(239, 71, 111), caption_bg=(30, 30, 34),
+        caption_ink=(255, 255, 255), caption_highlight=(255, 209, 102),
+        texture="plain", headline_font="display"),
     "minimal": Style(
-        name="minimal", bg=(245, 245, 244), panel=(255, 255, 255),
-        ink=(28, 28, 30), accent=(37, 99, 235), accent2=(16, 185, 129),
-        caption_bg=(28, 28, 30), caption_ink=(255, 255, 255),
-        caption_highlight=(147, 197, 253), texture="paper",
-        headline_font="serif"),
+        name="minimal", bg=(247, 247, 245), bg2=(233, 237, 240),
+        panel=(255, 255, 255), ink=(28, 28, 30), accent=(37, 99, 235),
+        accent2=(16, 185, 129), caption_bg=(28, 28, 30),
+        caption_ink=(255, 255, 255), caption_highlight=(147, 197, 253),
+        texture="paper", headline_font="serif"),
     "darktech": Style(
-        name="darktech", bg=(10, 14, 24), panel=(18, 24, 40),
-        ink=(235, 242, 255), accent=(34, 211, 238), accent2=(167, 139, 250),
-        caption_bg=(4, 6, 12), caption_ink=(235, 242, 255),
-        caption_highlight=(34, 211, 238), texture="grid",
-        headline_font="mono"),
+        name="darktech", bg=(8, 12, 22), bg2=(16, 10, 38),
+        panel=(18, 24, 42), ink=(235, 242, 255), accent=(34, 211, 238),
+        accent2=(167, 139, 250), caption_bg=(4, 6, 12),
+        caption_ink=(235, 242, 255), caption_highlight=(34, 211, 238),
+        texture="grid", headline_font="mono", dark=True),
     "whiteboard": Style(
-        name="whiteboard", bg=(252, 252, 250), panel=(255, 255, 255),
-        ink=(35, 40, 48), accent=(220, 38, 38), accent2=(37, 99, 235),
-        caption_bg=(35, 40, 48), caption_ink=(255, 255, 255),
-        caption_highlight=(252, 211, 77), texture="board",
-        headline_font="sans"),
+        name="whiteboard", bg=(252, 252, 250), bg2=(240, 244, 246),
+        panel=(255, 255, 255), ink=(35, 40, 48), accent=(220, 38, 38),
+        accent2=(37, 99, 235), caption_bg=(35, 40, 48),
+        caption_ink=(255, 255, 255), caption_highlight=(252, 211, 77),
+        texture="board", headline_font="sans"),
+    "neon": Style(
+        name="neon", bg=(6, 4, 18), bg2=(28, 4, 44),
+        panel=(16, 10, 34), ink=(245, 240, 255), accent=(0, 255, 200),
+        accent2=(255, 45, 149), caption_bg=(8, 4, 22),
+        caption_ink=(245, 240, 255), caption_highlight=(0, 255, 200),
+        texture="neon", headline_font="display", dark=True),
+    "newspaper": Style(
+        name="newspaper", bg=(241, 236, 225), bg2=(228, 219, 198),
+        panel=(250, 247, 238), ink=(20, 18, 16), accent=(178, 34, 34),
+        accent2=(38, 64, 110), caption_bg=(20, 18, 16),
+        caption_ink=(250, 247, 238), caption_highlight=(252, 211, 77),
+        texture="newsprint", headline_font="serif"),
+    "gradientpop": Style(
+        name="gradientpop", bg=(255, 122, 89), bg2=(124, 58, 237),
+        panel=(255, 255, 255), ink=(255, 255, 255), accent=(255, 219, 38),
+        accent2=(20, 20, 40), caption_bg=(20, 16, 48),
+        caption_ink=(255, 255, 255), caption_highlight=(255, 219, 38),
+        texture="pop", headline_font="display", dark=True),
 }
 
 
 def get_style(name: str) -> Style:
-    key = name.strip().lower().replace("-", "").replace("_", "")
+    key = name.strip().lower().replace("-", "").replace("_", "").replace(" ", "")
     aliases = {"voxhalftone": "vox", "dark": "darktech", "tech": "darktech",
-               "board": "whiteboard", "stick": "stickman"}
+               "board": "whiteboard", "stick": "stickman",
+               "news": "newspaper", "paper": "newspaper",
+               "pop": "gradientpop", "gradient": "gradientpop",
+               "cyberpunk": "neon", "glow": "neon"}
     key = aliases.get(key, key)
     if key not in STYLES:
         raise ValueError(

@@ -76,7 +76,8 @@ def extract_stat(sentence: str):
 def scene_from_sentence(sentence: str, index: int = 0,
                         default_kind: str = "") -> Scene:
     kind = default_kind or infer_kind(sentence)
-    poses = ["point", "think", "shrug", "celebrate", "explain", "wave"]
+    poses = ["point", "think", "idea", "shrug", "celebrate", "explain",
+             "walk", "wave", "jump", "run", "facepalm", "bow"]
     scene = Scene(text=sentence, kind=kind,
                   headline=make_headline(sentence),
                   pose=poses[index % len(poses)])
