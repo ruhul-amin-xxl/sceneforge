@@ -1,0 +1,38 @@
+name: readme-fix
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move gallery closing tags before players section
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('README.md')
+          s = p.read_text(encoding='utf-8')
+          neonpop = 'https://github.com/user-attachments/assets/cddf5c81-0dab-478b-98ec-20073613d83a'
+          marker = 'Click a style to watch its example video.'
+          assert s.count(neonpop) == 1 and marker in s
+          m = re.search(re.escape(neonpop) + r'\n(\*[^\n]*\n</div>)', s)
+          print('closing match:', repr(m.group(1)) if m else None)
+          assert m, 'gallery closing tags after neonpop not found'
+          closing = m.group(1)
+          s = s[:m.start()] + neonpop + '\n' + s[m.end():]
+          assert marker + '\n\n### Watch the style examples' in s
+          s = s.replace(marker + '\n\n### Watch the style examples', marker + closing + '\n\n### Watch the style examples', 1)
+          assert s.count(neonpop) == 1
+          p.write_text(s, encoding='utf-8')
+          print('fixed')
+          PY
+          rm -f .github/workflows/readme-fix.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "README: fix neonpop inline player placement"
+          git push
