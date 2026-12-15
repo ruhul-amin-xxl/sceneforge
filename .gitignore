@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+*.pad.wav
+examples/voice/
+examples/voice.wav
