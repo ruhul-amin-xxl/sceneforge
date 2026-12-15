@@ -12,9 +12,9 @@ ends. No browser, no image model, no paid API, no stock footage.
 [![Cost: $0](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#why-sceneforge)
 [![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen.svg)](tests/test_sceneforge.py)
 
-[![SceneForge 2.0 showcase](examples/thumbnail.jpg)](examples/sample.mp4)
+https://github.com/user-attachments/assets/02dbf681-a714-47fb-a4cf-6788d36faa19
 
-▶️ **[Watch the showcase](examples/sample.mp4)** — a 50-second video *about
+▶️ **The showcase** — a 50-second video *about
 SceneForge, made with SceneForge* (Vox style, voiceover, karaoke captions,
 −14.4 LUFS). Vertical version: [`examples/sample-shorts.mp4`](examples/sample-shorts.mp4)
 (Gradient Pop, 9:16).
@@ -52,29 +52,63 @@ style) and a gallery thumbnail:
 
 | Style | Look | Example |
 |---|---|---|
-| **vox** | Paper-collage halftone, yellow highlight headlines, torn-paper strip | [▶ vox.mp4](examples/styles/vox.mp4) |
-| **stickman** | Animated stick figure (12 poses) on clean white | [▶ stickman.mp4](examples/styles/stickman.mp4) |
-| **minimal** | Editorial serif, calm blue/green, paper grain | [▶ minimal.mp4](examples/styles/minimal.mp4) |
-| **darktech** | Neon grid, mono type, glowing accents | [▶ darktech.mp4](examples/styles/darktech.mp4) |
-| **whiteboard** | Marker-board frame, red/blue ink, faint grid | [▶ whiteboard.mp4](examples/styles/whiteboard.mp4) |
-| **neon** | Cyberpunk glow, scanlines, starfield, horizon bloom | [▶ neon.mp4](examples/styles/neon.mp4) |
-| **newspaper** | Broadsheet columns, rules, serif display, halftone corner | [▶ newspaper.mp4](examples/styles/newspaper.mp4) |
-| **gradientpop** | Sunset gradient, confetti shapes, bold pop type | [▶ gradientpop.mp4](examples/styles/gradientpop.mp4) |
+| **vox** | Paper-collage halftone, yellow highlight headlines, torn-paper strip | [▶ watch below](#watch-the-style-examples) |
+| **stickman** | Animated stick figure (12 poses) on clean white | [▶ watch below](#watch-the-style-examples) |
+| **minimal** | Editorial serif, calm blue/green, paper grain | [▶ watch below](#watch-the-style-examples) |
+| **darktech** | Neon grid, mono type, glowing accents | [▶ watch below](#watch-the-style-examples) |
+| **whiteboard** | Marker-board frame, red/blue ink, faint grid | [▶ watch below](#watch-the-style-examples) |
+| **neon** | Cyberpunk glow, scanlines, starfield, horizon bloom | [▶ watch below](#watch-the-style-examples) |
+| **newspaper** | Broadsheet columns, rules, serif display, halftone corner | [▶ watch below](#watch-the-style-examples) |
+| **gradientpop** | Sunset gradient, confetti shapes, bold pop type | [▶ watch below](#watch-the-style-examples) |
 
 <div align="center">
 
-<a href="examples/styles/vox.mp4"><img src="examples/gallery/vox.jpg" width="320" alt="Vox"></a>
-<a href="examples/styles/stickman.mp4"><img src="examples/gallery/stickman.jpg" width="320" alt="Stickman"></a>
-<a href="examples/styles/minimal.mp4"><img src="examples/gallery/minimal.jpg" width="320" alt="Minimal"></a>
-<a href="examples/styles/darktech.mp4"><img src="examples/gallery/darktech.jpg" width="320" alt="Dark Tech"></a>
-<a href="examples/styles/whiteboard.mp4"><img src="examples/gallery/whiteboard.jpg" width="320" alt="Whiteboard"></a>
-<a href="examples/styles/neon.mp4"><img src="examples/gallery/neon.jpg" width="320" alt="Neon"></a>
-<a href="examples/styles/newspaper.mp4"><img src="examples/gallery/newspaper.jpg" width="320" alt="Newspaper"></a>
-<a href="examples/styles/gradientpop.mp4"><img src="examples/gallery/gradientpop.jpg" width="320" alt="Gradient Pop"></a>
+<a href="https://github.com/user-attachments/assets/cba7c255-4f08-4538-b1fa-77dbe949a165"><img src="examples/gallery/vox.jpg" width="320" alt="Vox"></a>
+<a href="https://github.com/user-attachments/assets/3fa1ea54-9358-44c4-b582-6888963daab7"><img src="examples/gallery/stickman.jpg" width="320" alt="Stickman"></a>
+<a href="https://github.com/user-attachments/assets/b30ade2e-6fa1-4317-8807-d49ee3a31537"><img src="examples/gallery/minimal.jpg" width="320" alt="Minimal"></a>
+<a href="https://github.com/user-attachments/assets/2be354b6-729c-4696-9e2f-2383db98a23f"><img src="examples/gallery/darktech.jpg" width="320" alt="Dark Tech"></a>
+<a href="https://github.com/user-attachments/assets/fa2447ce-f7eb-4689-a92d-7db20297ec05"><img src="examples/gallery/whiteboard.jpg" width="320" alt="Whiteboard"></a>
+<a href="https://github.com/user-attachments/assets/6275e6bf-af64-44b4-bc45-d79a5ba06338"><img src="examples/gallery/neon.jpg" width="320" alt="Neon"></a>
+<a href="https://github.com/user-attachments/assets/9844f325-f609-41d2-a0ca-8caeddfb9432"><img src="examples/gallery/newspaper.jpg" width="320" alt="Newspaper"></a>
+<a href="https://github.com/user-attachments/assets/cae3fbb4-9008-4297-a4de-1ed3095cd88e"><img src="examples/gallery/gradientpop.jpg" width="320" alt="Gradient Pop"></a>
 
-*Click a style to watch its example video.*
+*Click a style to watch its example video, or play them inline below.*
 
 </div>
+
+### Watch the style examples
+
+**vox**
+
+https://github.com/user-attachments/assets/cba7c255-4f08-4538-b1fa-77dbe949a165
+
+**stickman**
+
+https://github.com/user-attachments/assets/3fa1ea54-9358-44c4-b582-6888963daab7
+
+**minimal**
+
+https://github.com/user-attachments/assets/b30ade2e-6fa1-4317-8807-d49ee3a31537
+
+**darktech**
+
+https://github.com/user-attachments/assets/2be354b6-729c-4696-9e2f-2383db98a23f
+
+**whiteboard**
+
+https://github.com/user-attachments/assets/fa2447ce-f7eb-4689-a92d-7db20297ec05
+
+**neon**
+
+https://github.com/user-attachments/assets/6275e6bf-af64-44b4-bc45-d79a5ba06338
+
+**newspaper**
+
+https://github.com/user-attachments/assets/9844f325-f609-41d2-a0ca-8caeddfb9432
+
+**gradientpop**
+
+https://github.com/user-attachments/assets/cae3fbb4-9008-4297-a4de-1ed3095cd88e
 
 Scene types are inferred from each sentence — `title`, `stat` (animated
 counter in a progress ring), `comparison` (sliding VS cards), `list`
