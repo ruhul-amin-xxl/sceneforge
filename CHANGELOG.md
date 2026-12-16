@@ -1,5 +1,48 @@
 # Changelog
 
+## Unreleased
+
+- **Captions redesigned:** the heavy bottom pill (thick border, yellow
+  spoken words, pop highlight) is gone. Captions are now clean semibold
+  text over a soft bottom scrim -- spoken words full-strength, upcoming
+  words dimmed, active word in the accent colour with a thin sweeping
+  underline. Phrases break at clause punctuation.
+- **Quieter frame furniture:** chapter counter is plain small type (no
+  chip), progress bar is a hairline with no end dot, headlines use a
+  semibold editorial weight, kicker/rule colours restrained, background
+  stars/blobs/vignette toned down, globe shading smoother.
+
+## 3.0.0 — 2026-12-16
+
+The beauty release. Studying polished explainer output showed the gap
+was not features — it was composition: a real subject, cinematic
+light, negative space, editorial type. So v3 rebuilds the look.
+
+### Added
+- **Cinema scenes:** `iso` isometric cutaway room (vault door, desk
+  lamp light cone, figure, evidence markers), `layers` cutaway cable
+  with travelling light pulses, `globe` rotating shaded globe with
+  route arc and pins, `scale` towers vs human silhouette, `timeline`,
+  `donut`, `ranking`, `flow` — all with leader-line labels.
+- **2 new styles (11 total):** `cinema` (documentary slate) and
+  `cosmos` (flat-vector space). Aliases: `documentary`, `space`.
+- **Editorial typography:** left-aligned title-case headlines,
+  letterspaced kickers, thin accent rules for cinema scenes.
+- **Supersampling:** render at 2x, downscale with Lanczos for smooth
+  edges (`--supersample`, default 2).
+- **Transitions:** `zoom` and `whip` join fade/wipe/slide/cut.
+- **Readability QA:** `sceneforge check script.json` renders settled
+  frames in 16:9 + 9:16 and flags missing data / long headlines.
+- Cinema showcase example + rendered video.
+
+### Changed
+- Neonpop confetti calmed down (less noise, same identity).
+- Examples are topic-neutral.
+
+### Tests
+- 21 tests (was 18): cinema scenes in both aspects and 3 styles,
+  new styles/transitions, QA checker.
+
 ## 2.1.0 — 2026-12-15
 
 ### Added

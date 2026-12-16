@@ -5,7 +5,7 @@ Examples:
   sceneforge render script.json --style stickman --preset shorts
   sceneforge topic "why the sky is blue" --style darktech --out sky.mp4
   sceneforge prompt "the history of money" --minutes 8
-  sceneforge thumbnail "GTA 6 HAS NO PC VERSION" --style vox
+  sceneforge thumbnail "INSIDE THE VAULT" --style cinema
   sceneforge styles
 """
 import argparse
@@ -75,7 +75,8 @@ def cmd_render(args):
     render_video(scenes, args.out, style_name=args.style,
                  preset=args.preset, fps=args.fps,
                  audio_path=audio_path, music=not args.no_music,
-                 crf=args.crf, transition=args.transition)
+                 crf=args.crf, transition=args.transition,
+                 supersample=args.supersample)
     total = sum(s.duration for s in scenes)
     print(f"Rendered {args.out}  ({len(scenes)} scenes, {total:.1f}s, "
           f"{args.style}, {args.preset})")
@@ -96,7 +97,7 @@ def main(argv=None):
     r.add_argument("--scenes", type=int, default=8)
     r.add_argument("--title")
     r.add_argument("--style", default="vox",
-                   choices=sorted(STYLES) + ["dark", "pop", "news", "cyberpunk", "mix"])
+                   choices=sorted(STYLES) + ["dark", "pop", "news", "cyberpunk", "mix", "documentary", "space"])
     r.add_argument("--preset", default="1080p", choices=sorted(PRESETS))
     r.add_argument("--out", default="sceneforge-out.mp4")
     r.add_argument("--tts", action="store_true",
@@ -109,8 +110,22 @@ def main(argv=None):
     r.add_argument("--no-music", action="store_true")
     r.add_argument("--thumbnail", action="store_true")
     r.add_argument("--transition", default="fade", choices=list(TRANSITIONS),
-                   help="Scene transition: fade, wipe, slide or cut")
+                   help="Scene transition: fade, wipe, slide, cut, zoom or whip")
+    r.add_argument("--supersample", type=int, default=2,
+                   help="Render at Nx then downscale for smooth edges")
     r.set_defaults(func=cmd_render)
+
+    c = sub.add_parser("check", help="Readability QA for a script")
+    c.add_argument("script")
+    c.add_argument("--style", default="cinema")
+    def _check(a):
+        from .qa import check_scenes
+        with open(a.script, encoding="utf-8") as fh:
+            _, scenes = parse_script(fh.read())
+        issues = check_scenes(scenes, a.style)
+        print("\n".join(issues) if issues else "OK: no readability issues")
+        return 1 if issues else 0
+    c.set_defaults(func=_check)
 
     p = sub.add_parser("prompt", help="Print an LLM prompt for a script")
     p.add_argument("topic")

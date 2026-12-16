@@ -8,13 +8,11 @@ ends. No browser, no image model, no paid API, no stock footage.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
-[![Styles: 9](https://img.shields.io/badge/styles-9-ff2d95.svg)](#styles)
+[![Styles: 9](https://img.shields.io/badge/styles-11-ff2d95.svg)](#styles)
 [![Cost: $0](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#why-sceneforge)
-[![Tests](https://img.shields.io/badge/tests-18%20passing-brightgreen.svg)](tests/test_sceneforge.py)
+[![Tests](https://img.shields.io/badge/tests-21%20passing-brightgreen.svg)](tests/test_sceneforge.py)
 
 [![SceneForge 2.0 showcase](examples/thumbnail.jpg)](examples/sample.mp4)
-
-https://github.com/user-attachments/assets/02dbf681-a714-47fb-a4cf-6788d36faa19
 
 ▶️ **[Watch the showcase](examples/sample.mp4)** — a 50-second video *about
 SceneForge, made with SceneForge* (Vox style, voiceover, karaoke captions,
@@ -36,19 +34,19 @@ kept the ideas that matter, in one dependency-light package:
 | Works offline | ✅ fully | ❌ often needs APIs |
 | Cost per video | **$0** | API credits / subscriptions |
 | Sentence-synced cuts | ✅ scene ends with the sentence | ⚠️ varies |
-| Styles | **9 built in** (below) | 1 style per repo, usually |
+| Styles | **11 built in** (below) | 1 style per repo, usually |
 | Motion | Eased entrances, transitions, counters, charts | ⚠️ varies |
-| Captions | Karaoke word highlight, bottom pill | Burned-in, static |
+| Captions | Karaoke word highlight, clean scrim captions (no box) | Burned-in, static |
 | Shorts (9:16) + 16:9 + square | ✅ presets | ⚠️ often 16:9 only |
 | Loudness | Two-pass loudnorm to −14 LUFS | Manual |
 | Music bed | Built-in generated synth pad | Bring your own |
 | Thumbnail | Generated in-style, bold display type | Separate tool |
 | Script from topic | Offline outline + LLM prompt export | LLM required |
-| Tests | ✅ 18 included | Rare |
+| Tests | ✅ 21 included | Rare |
 
 ## Styles
 
-Nine styles, each with its own palette, gradient, texture and typography.
+Eleven styles, each with its own palette, gradient, texture and typography.
 Every style has a playable example video (about SceneForge, made with that
 style) and a gallery thumbnail:
 
@@ -80,46 +78,6 @@ style) and a gallery thumbnail:
 
 </div>
 
-### Watch the style examples
-
-Playable inline - the same showcase script rendered in each of the nine styles:
-
-**vox** - Paper-collage halftone, yellow highlight headlines, torn-paper strip.
-
-https://github.com/user-attachments/assets/cba7c255-4f08-4538-b1fa-77dbe949a165
-
-**stickman** - Animated stick figure (12 poses) on clean white.
-
-https://github.com/user-attachments/assets/3fa1ea54-9358-44c4-b582-6888963daab7
-
-**minimal** - Editorial serif, calm blue/green, paper grain.
-
-https://github.com/user-attachments/assets/b30ade2e-6fa1-4317-8807-d49ee3a31537
-
-**darktech** - Neon grid, mono type, glowing accents.
-
-https://github.com/user-attachments/assets/2be354b6-729c-4696-9e2f-2383db98a23f
-
-**whiteboard** - Marker-board frame, red/blue ink, faint grid.
-
-https://github.com/user-attachments/assets/fa2447ce-f7eb-4689-a92d-7db20297ec05
-
-**neon** - Cyberpunk glow, scanlines, starfield, horizon bloom.
-
-https://github.com/user-attachments/assets/6275e6bf-af64-44b4-bc45-d79a5ba06338
-
-**newspaper** - Broadsheet columns, rules, serif display, halftone corner.
-
-https://github.com/user-attachments/assets/9844f325-f609-41d2-a0ca-8caeddfb9432
-
-**gradientpop** - Sunset gradient, confetti shapes, bold pop type.
-
-https://github.com/user-attachments/assets/cae3fbb4-9008-4297-a4de-1ed3095cd88e
-
-**neonpop** - Neon x Gradient Pop mix: cyberpunk glow, scanlines and starfield over a sunset gradient with confetti shapes and bold pop type.
-
-https://github.com/user-attachments/assets/cddf5c81-0dab-478b-98ec-20073613d83a
-
 Scene types are inferred from each sentence — `title`, `stat` (animated
 counter in a progress ring), `comparison` (sliding VS cards), `list`
 (checklist cards with self-drawing checkmarks), `chart` (animated bars or
@@ -129,6 +87,25 @@ jump, run, facepalm, bow), `headline` — or set explicitly in JSON.
 Scenes hand over with `fade`, `wipe`, `slide` or `cut` transitions that
 never stretch a sentence, and every frame carries a chapter chip
 (`03 / 09`) and a progress bar.
+
+## Cinema scenes (v3)
+
+Beauty first: a real subject in the frame, cinematic light, restrained
+palette, left-aligned editorial typography, thin leader-line labels.
+New `cinema` (documentary) and `cosmos` styles, plus scene kinds
+`iso` (isometric cutaway room), `layers` (cutaway cable with light
+pulses), `globe` (rotating shaded globe, route arc, pins), `scale`
+(towers vs a human silhouette), `timeline`, `donut`, `ranking` and
+`flow`. Frames render at 2x and downscale (supersampling) for smooth
+edges, hand over with `zoom`/`whip` transitions, and
+`sceneforge check script.json` runs readability QA in 16:9 and 9:16
+before you render.
+
+```bash
+sceneforge check examples/cinema-showcase.json --style cinema
+sceneforge render examples/cinema-showcase.json --style cinema \
+    --preset 1080p --transition zoom
+```
 
 ## Quickstart
 
@@ -153,7 +130,7 @@ sceneforge render --topic "why the sky is blue" --style darktech --out sky.mp4
 sceneforge prompt "the history of money" --minutes 8
 
 # Thumbnail only
-sceneforge thumbnail "GTA 6 HAS NO PC VERSION" --style vox --subtitle "the honest truth"
+sceneforge thumbnail "INSIDE THE VAULT" --style cinema --subtitle "seven seconds"
 
 # List styles
 sceneforge styles
@@ -168,21 +145,21 @@ generated music bed carries the video.
 Plain text (one scene per sentence):
 
 ```text
-# Why GTA 6 Has No PC Version Yet
-GTA 6 launched on consoles first, and PC players are still waiting.
-It sold an estimated 60 million copies in just twenty one days.
+# Inside the Vault
+Seven seconds inside the vault room, and nobody saw a thing.
+The signal crossed the whole planet in milliseconds.
 ```
 
 Or JSON for per-scene control:
 
 ```json
-{"title": "Why GTA 6 Has No PC Version Yet",
+{"title": "Inside the Vault",
  "scenes": [
-   {"text": "Console vs PC is a business decision.",
-    "headline": "WHY CONSOLES FIRST", "kind": "comparison",
-    "data": {"left": "CONSOLE FIRST", "right": "PC LATER"}},
-   {"text": "Unofficial builds run at 20 to 40 fps.",
-    "kind": "stat", "data": {"stat": "20-40 FPS"}},
+   {"text": "Seven seconds inside the vault room.",
+    "headline": "SEVEN SECONDS IN ROOM B", "kind": "iso",
+    "data": {"labels": ["Vault door", "Desk lamp"]}},
+   {"text": "It sold an estimated 60 million copies.",
+    "kind": "stat", "data": {"stat": "60M COPIES"}},
    {"text": "Views grew every week.", "kind": "chart",
     "data": {"chart": "line", "values": [3, 7, 12, 21],
              "labels": ["W1", "W2", "W3", "W4"]}}]}
@@ -190,8 +167,9 @@ Or JSON for per-scene control:
 
 The showcase script that produced the sample videos above is
 [`examples/sceneforge-showcase.json`](examples/sceneforge-showcase.json);
-a gaming example lives in
-[`examples/gta6-no-pc.json`](examples/gta6-no-pc.json).
+the cinema showcase lives in
+[`examples/cinema-showcase.json`](examples/cinema-showcase.json) with its
+rendered video [`examples/cinema-showcase.mp4`](examples/cinema-showcase.mp4).
 
 ## Python API
 
@@ -214,7 +192,7 @@ make_thumbnail(title, "neon").save("thumb.jpg")
    backgrounds (halftone, grid, newsprint, confetti, scanlines), soft
    shadows, rounded cards, eased entrances (slide / fade / pop / bounce),
    animated counters, bar + line charts, a 12-pose stick figure, and
-   karaoke captions in a bottom pill. Backgrounds and cards are cached,
+   karaoke captions as clean text over a soft bottom scrim. Backgrounds and cards are cached,
    so rendering runs several times faster than real time.
 4. **Assemble** — frames pipe into ffmpeg; voice + generated synth pad are
    compressed and two-pass loudnormed to −14 LUFS (YouTube standard).
@@ -242,10 +220,35 @@ is original; no code or assets were copied):
 ## Roadmap
 
 - [ ] Word-level caption timing from TTS word boundaries
-- [ ] More scene kinds: timeline, map pins, code typing
+- [ ] Code-typing scene kind
 - [ ] Style packs as JSON (bring your own palette)
 - [ ] Batch render queue for daily uploads
 
 ## License
 
 MIT — see [LICENSE](LICENSE). Changes: [CHANGELOG.md](CHANGELOG.md).
+
+
+## Watch the style examples
+
+Playable inline:
+
+https://github.com/user-attachments/assets/02dbf681-a714-47fb-a4cf-6788d36faa19
+
+https://github.com/user-attachments/assets/cba7c255-4f08-4538-b1fa-77dbe949a165
+
+https://github.com/user-attachments/assets/3fa1ea54-9358-44c4-b582-6888963daab7
+
+https://github.com/user-attachments/assets/b30ade2e-6fa1-4317-8807-d49ee3a31537
+
+https://github.com/user-attachments/assets/2be354b6-729c-4696-9e2f-2383db98a23f
+
+https://github.com/user-attachments/assets/fa2447ce-f7eb-4689-a92d-7db20297ec05
+
+https://github.com/user-attachments/assets/6275e6bf-af64-44b4-bc45-d79a5ba06338
+
+https://github.com/user-attachments/assets/9844f325-f609-41d2-a0ca-8caeddfb9432
+
+https://github.com/user-attachments/assets/cae3fbb4-9008-4297-a4de-1ed3095cd88e
+
+https://github.com/user-attachments/assets/cddf5c81-0dab-478b-98ec-20073613d83a

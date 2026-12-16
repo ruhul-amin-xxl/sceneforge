@@ -59,7 +59,7 @@ def test_llm_prompt_mentions_json():
 def test_styles_and_aliases():
     assert set(STYLES) == {"vox", "stickman", "minimal", "darktech",
                            "whiteboard", "neon", "newspaper",
-                           "gradientpop", "neonpop"}
+                           "gradientpop", "neonpop", "cinema", "cosmos"}
     assert get_style("dark").name == "darktech"
     assert get_style("pop").name == "gradientpop"
     assert get_style("news").name == "newspaper"
@@ -94,7 +94,7 @@ def test_render_frame_all_styles_and_kinds():
 
 
 def test_thumbnail():
-    img = make_thumbnail("GTA 6 HAS NO PC VERSION", "vox",
+    img = make_thumbnail("INSIDE THE VAULT", "vox",
                          subtitle="the honest truth")
     assert img.size == (1280, 720)
 
@@ -158,7 +158,7 @@ def test_chart_and_quote_kinds_render():
 def test_thumbnails_all_styles():
     for style_name in STYLES:
         img = make_thumbnail("SCENEFORGE 2.0 IS HERE", style_name,
-                             subtitle="9 styles, zero dollars")
+                             subtitle="11 styles, zero dollars")
         assert img.size == (1280, 720)
 
 
@@ -185,3 +185,76 @@ if __name__ == "__main__":
         fn()
         print(f"ok {fn.__name__}")
     print(f"{len(fns)} tests passed")
+
+
+# --- v3 cinema scenes -------------------------------------------------
+def test_cinema_scenes_render_both_aspects():
+    from sceneforge.script import Scene
+    from sceneforge.render import render_frame
+    from sceneforge.styles import get_style
+    kinds = {
+        "iso": {"labels": ["Vault door", "Desk lamp"]},
+        "layers": {"labels": ["Jacket", "Armor", "Shield", "Fibres"]},
+        "globe": {"labels": ["A", "B", "C"]},
+        "scale": {"values": [12, 840], "labels": ["House", "Tower"]},
+        "timeline": {"events": [{"year": "2019", "label": "Start"},
+                                {"year": "2026", "label": "Today"}]},
+        "donut": {"values": [62, 24, 14], "labels": ["A", "B", "C"]},
+        "ranking": {"values": [90, 70, 45], "labels": ["A", "B", "C"]},
+        "flow": {"steps": ["Input", "Process", "Output"]},
+    }
+    for kind, data in kinds.items():
+        scene = Scene(text="A beautiful documentary scene here now.",
+                      kind=kind, headline="BEAUTIFUL SCENE",
+                      kicker="01 / Test", data=data, duration=4.0)
+        for style_name in ("cinema", "cosmos", "neonpop"):
+            for size in ((1280, 720), (720, 1280)):
+                img = render_frame(scene, get_style(style_name), size,
+                                   3.2, 0, 6)
+                assert img.size == size
+
+
+def test_new_styles_and_transitions():
+    from sceneforge.render import TRANSITIONS, apply_transition
+    from sceneforge.styles import get_style
+    assert get_style("cinema").name == "cinema"
+    assert get_style("documentary").name == "cinema"
+    assert get_style("cosmos").name == "cosmos"
+    assert "zoom" in TRANSITIONS and "whip" in TRANSITIONS
+    from PIL import Image
+    a = Image.new("RGB", (320, 180), (10, 10, 20))
+    b = Image.new("RGB", (320, 180), (200, 200, 220))
+    assert apply_transition(a, b, "zoom", 0.5).size == (320, 180)
+    assert apply_transition(a, b, "whip", 0.5).size == (320, 180)
+
+
+def test_qa_check_flags_missing_data():
+    from sceneforge.qa import check_scenes
+    from sceneforge.script import parse_script
+    _, scenes = parse_script(
+        '{"scenes": [{"text": "A chart scene here.", "kind": "donut"}]}')
+    assert any("values" in issue for issue in check_scenes(scenes))
+    _, good = parse_script(open("examples/cinema-showcase.json").read())
+    assert check_scenes(good) == []
+
+
+def test_caption_chunks_break_at_clauses():
+    from sceneforge.draw import caption_chunks
+    words = "Seven seconds inside the vault room, and nobody saw a thing.".split()
+    chunks = caption_chunks(words)
+    assert chunks[0][-1] == "room,"
+    assert all(len(c) <= 8 for c in chunks)
+    assert [w for c in chunks for w in c] == words
+
+
+def test_caption_layout_active_phrase_and_width():
+    from sceneforge.draw import caption_layout
+    words = "The signal crosses the whole planet in milliseconds today".split()
+    shown, start, active = caption_layout(
+        words, 0.55, measure=lambda s: len(s) * 10, max_width=10000)
+    assert shown[start - start] is not None
+    assert start <= active < start + len(shown)
+    # A narrow frame shrinks the shown phrase instead of overflowing.
+    shown, start, active = caption_layout(
+        words, 0.1, measure=lambda s: len(s) * 10, max_width=120)
+    assert len(" ".join(shown)) * 10 <= 120 or len(shown) == 2

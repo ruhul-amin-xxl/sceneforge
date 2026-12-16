@@ -18,8 +18,12 @@ _FONT_FILES = {
                 "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
     "condensed": ["NotoSansDisplay-CondensedBold.ttf",
                   "NotoSans-CondensedBold.ttf", "DejaVuSans-Bold.ttf"],
-    "sans": ["NotoSans-ExtraBold.ttf", "DejaVuSans-Bold.ttf",
-             "LiberationSans-Bold.ttf", "NotoSans-Bold.ttf"],
+    "sans": ["NotoSans-SemiBold.ttf", "NotoSans-Bold.ttf",
+             "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
+    "headline": ["NotoSansDisplay-SemiBold.ttf", "NotoSans-SemiBold.ttf",
+                 "NotoSansDisplay-Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "caption": ["NotoSans-SemiBold.ttf", "NotoSansDisplay-SemiBold.ttf",
+                "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
     "sans-regular": ["DejaVuSans.ttf", "LiberationSans-Regular.ttf",
                      "NotoSans-Regular.ttf"],
     "serif": ["NotoSerifDisplay-Black.ttf", "NotoSerif-Black.ttf",
@@ -156,7 +160,7 @@ def background(style, w, h, seed=7, t=0.0):
         r = rng.uniform(0.16, 0.34) * max(w, h)
         col = style.accent if i % 2 == 0 else style.accent2
         bd.ellipse([cx - r, cy - r, cx + r, cy + r],
-                   fill=with_alpha(col, 26 if not style.dark else 40))
+                   fill=with_alpha(col, 18 if not style.dark else 22))
     img.paste(Image.alpha_composite(
         img.convert("RGBA"),
         blob.filter(ImageFilter.GaussianBlur(max(20, w // 24)))).convert("RGB"),
@@ -202,9 +206,9 @@ def background(style, w, h, seed=7, t=0.0):
                           fill=(255, 255, 255, rng.randint(70, 200)))
         if tex == "neonpop":
             # Gradient-pop confetti + rings over the neon grid.
-            for _ in range(90):
+            for _ in range(34):
                 x, y = rng.uniform(0, w), rng.uniform(0, h)
-                r = rng.uniform(4, 16)
+                r = rng.uniform(3, 10)
                 col = rng.choice([style.accent, (255, 219, 38),
                                   (255, 255, 255), style.accent2])
                 a = rng.randint(60, 150)
@@ -213,10 +217,7 @@ def background(style, w, h, seed=7, t=0.0):
                     d.ellipse([x - r, y - r, x + r, y + r],
                               fill=with_alpha(col, a))
                 elif shape == 1:
-                    d.rounded_rectangle(
-                        [x - r, y - r / 2, x + r, y + r / 2],
-                        radius=max(1, int(r / 2) - 1),
-                        fill=with_alpha(col, a))
+                    d.ellipse([x - r, y - r / 2, x + r, y + r / 2], fill=with_alpha(col, a))
                 else:
                     d.polygon([(x, y - r), (x + r, y + r), (x - r, y + r)],
                               fill=with_alpha(col, a))
@@ -258,9 +259,7 @@ def background(style, w, h, seed=7, t=0.0):
                 d.ellipse([x - r, y - r, x + r, y + r],
                           fill=with_alpha(col, a))
             elif shape == 1:
-                d.rounded_rectangle([x - r, y - r / 2, x + r, y + r / 2],
-                                    radius=max(1, int(r / 2) - 1),
-                                    fill=with_alpha(col, a))
+                d.ellipse([x - r, y - r / 2, x + r, y + r / 2], fill=with_alpha(col, a))
             else:
                 d.polygon([(x, y - r), (x + r, y + r), (x - r, y + r)],
                           fill=with_alpha(col, a))
@@ -294,13 +293,38 @@ def background(style, w, h, seed=7, t=0.0):
                 d.line([x, gy, x - w * 0.012, gy + h * 0.022],
                        fill=with_alpha(style.ink, 45), width=2)
 
+    elif tex in ("cinema", "cosmos"):
+        # Cinematic: one soft key light, faint horizon, sparse stars.
+        keylight = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        kd = ImageDraw.Draw(keylight)
+        kd.ellipse([w * 0.42, -h * 0.55, w * 1.25, h * 0.75],
+                   fill=with_alpha(style.accent, 34))
+        img.paste(Image.alpha_composite(
+            img.convert("RGBA"),
+            keylight.filter(ImageFilter.GaussianBlur(max(30, w // 10)))).convert("RGB"),
+            (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        stars = 160 if tex == "cosmos" else 22
+        for _ in range(stars):
+            x, y = rng.uniform(0, w), rng.uniform(0, h)
+            r = rng.uniform(0.7, 2.0)
+            d.ellipse([x - r, y - r, x + r, y + r],
+                      fill=(255, 255, 255, rng.randint(25, 85)))
+        if tex == "cosmos":
+            for i in range(3):
+                px, py = rng.uniform(w*0.6, w*0.95), rng.uniform(h*0.08, h*0.4)
+                pr = rng.uniform(10, 34)
+                col = [style.accent, style.accent2, (255, 150, 170)][i]
+                d.ellipse([px-pr, py-pr, px+pr, py+pr], fill=with_alpha(col, 200))
+                d.ellipse([px-pr*0.5, py-pr*0.7, px+pr*0.2, py],
+                          fill=with_alpha((255,255,255), 60))
     # Vignette for depth (skip on bright paper styles at full strength).
     vig = Image.new("L", (w, h), 0)
     vd = ImageDraw.Draw(vig)
     vd.ellipse([-w * 0.25, -h * 0.25, w * 1.25, h * 1.25], fill=255)
     vig = vig.filter(ImageFilter.GaussianBlur(max(30, w // 12)))
     dark = Image.new("RGB", (w, h), (0, 0, 0))
-    strength = 0.34 if style.dark else 0.13
+    strength = 0.25 if style.dark else 0.10
     img = Image.composite(img, Image.blend(img, dark, strength), vig)
     _bg_cache[key] = img
     return img.copy()
@@ -615,61 +639,121 @@ def animated_stat(text, progress):
 
 
 # ----------------------------------------------------------------- captions
+def caption_chunks(words, max_words=8):
+    """Split narration into short spoken phrases. Breaks early at
+    punctuation so a caption never straddles a clause boundary."""
+    chunks, current = [], []
+    for word in words:
+        current.append(word)
+        clause_end = word.rstrip("\"')]").endswith((",", ";", ":", "—", "-"))
+        if len(current) >= max_words or (clause_end and len(current) >= 3):
+            chunks.append(current)
+            current = []
+    if current:
+        if chunks and len(current) <= 2:
+            chunks[-1].extend(current)
+        else:
+            chunks.append(current)
+    return chunks
+
+
+def caption_layout(words, progress, measure, max_width, max_words=8):
+    """Pick the phrase chunk on screen at `progress`.
+
+    `measure(text) -> px` keeps this pure/testable. Returns
+    (shown_words, start_index, active_index). Chunks shrink from the
+    end only if a single phrase still exceeds max_width.
+    """
+    chunks = caption_chunks(words, max_words=max_words)
+    active = min(len(words) - 1, int(progress * len(words)))
+    start = 0
+    for chunk in chunks:
+        if start + len(chunk) > active:
+            shown = list(chunk)
+            while len(shown) > 2 and measure(" ".join(shown)) > max_width:
+                shown.pop()
+            return shown, start, active
+        start += len(chunk)
+    return list(chunks[-1]), len(words) - len(chunks[-1]), active
+
+
+def _bottom_scrim(img, dark):
+    """Soft gradient fade along the bottom edge so caption text stays
+    readable over any scene -- no box, no border, no pill."""
+    w, h = img.size
+    scrim_h = int(h * 0.24)
+    layer = Image.new("RGBA", (1, scrim_h))
+    px = layer.load()
+    base = (4, 6, 10) if dark else (250, 249, 246)
+    peak = 150 if dark else 165
+    for y in range(scrim_h):
+        t = y / max(scrim_h - 1, 1)
+        px[0, y] = base + (int(peak * t * t),)
+    img.paste(Image.alpha_composite(
+        img.crop((0, h - scrim_h, w, h)).convert("RGBA"),
+        layer.resize((w, scrim_h))), (0, h - scrim_h))
+
+
 def captions(img, scene, progress, style):
-    """Bottom subtitle pill, karaoke highlight with a sliding active-word
-    background and a gentle pop on the spoken word."""
+    """Explainer-style bottom captions: clean semibold text over a soft
+    scrim. No pill, no border. Spoken words are full-strength, upcoming
+    words are dimmed, and the active word takes the accent colour with
+    a thin underline that sweeps as the word is spoken."""
     w, h = img.size
     words = scene.words
     if not words:
         return
-    size = max(30, int(h * 0.042)) if w > h else max(40, int(h * 0.034))
-    fnt = font("sans", size)
+    vertical = h > w
+    size = max(26, int(h * (0.030 if vertical else 0.037)))
+    fnt = font("caption", size)
     d = ImageDraw.Draw(img, "RGBA")
-    # Fit chunk to width: shrink chunk until it fits the pill.
-    chunk = 6 if w > h else 5
-    active = min(len(words) - 1, int(progress * len(words)))
-    while chunk > 2:
-        start = (active // chunk) * chunk
-        shown = words[start:start + chunk]
-        widths = [d.textlength(word + " ", font=fnt) for word in shown]
-        if sum(widths) <= w * 0.84:
-            break
-        chunk -= 1
-    start = (active // chunk) * chunk
-    shown = words[start:start + chunk]
-    widths = [d.textlength(word + " ", font=fnt) for word in shown]
-    total = sum(widths)
-    pad_x, pad_y = size * 0.85, size * 0.48
-    box_w = min(w * 0.94, total + pad_x * 2)
-    box_h = size + pad_y * 2
-    # Rise-in at scene start.
-    rise = (1 - ease_out(clamp01(progress * 6))) * h * 0.02
-    x0 = (w - box_w) / 2
-    y0 = h - box_h - h * 0.052 + rise
-    shadow_card(img, [x0, y0, x0 + box_w, y0 + box_h],
-                radius=max(1, int(box_h / 2) - 1), fill=style.caption_bg,
-                shadow_alpha=110, blur=14, offset=(0, 6),
-                outline=with_alpha(style.caption_highlight, 90),
-                outline_width=2)
+    max_width = w * (0.86 if vertical else 0.78)
+    shown, start, active = caption_layout(
+        words, progress, lambda s: d.textlength(s, font=fnt), max_width,
+        max_words=6 if vertical else 8)
+    # Shrink the type rather than the phrase if it still overflows.
+    while size > 20 and d.textlength(" ".join(shown), font=fnt) > max_width:
+        size = int(size * 0.94)
+        fnt = font("caption", size)
+    _bottom_scrim(img, style.dark)
     d = ImageDraw.Draw(img, "RGBA")
-    x = x0 + (box_w - total) / 2
-    word_frac = progress * len(words) - active  # 0..1 inside active word
+    space = d.textlength(" ", font=fnt)
+    widths = [d.textlength(word, font=fnt) for word in shown]
+    total = sum(widths) + space * (len(shown) - 1)
+    # Phrase fades/rises in over its first moments, then rests.
+    phrase_p = clamp01((progress * len(words) - start) / 1.6)
+    fade = ease_out(phrase_p)
+    rise = (1 - fade) * h * 0.012
+    baseline = h - h * (0.055 if vertical else 0.062) + rise
+    x = (w - total) / 2
+    if style.dark:
+        base_ink, active_ink = (248, 250, 252), style.accent
+        shadow = (0, 0, 0)
+    else:
+        base_ink, active_ink = style.ink, style.accent2
+        shadow = (255, 255, 255)
+    word_frac = clamp01(progress * len(words) - active)
     for i, word in enumerate(shown):
         idx = start + i
-        ww = d.textlength(word, font=fnt)
         if idx == active:
-            pop = 1.0 + 0.10 * math.sin(clamp01(word_frac) * math.pi)
-            hw, hh = ww * pop + size * 0.42, size * 1.28 * pop
-            hx, hy = x + ww / 2 - hw / 2, y0 + box_h / 2 - hh / 2
-            d.rounded_rectangle([hx, hy, hx + hw, hy + hh],
-                                radius=max(1, int(min(hh, hw) / 2) - 1),
-                                fill=style.caption_highlight)
-            d.text((x + ww / 2, y0 + box_h / 2), word, font=fnt,
-                   fill=style.caption_bg, anchor="mm")
+            colour, alpha = active_ink, 255
+        elif idx < active:
+            colour, alpha = base_ink, 255
         else:
-            color = style.caption_highlight if idx < active \
-                else style.caption_ink
-            alpha = 255 if idx < active else 215
-            d.text((x, y0 + pad_y), word, font=fnt,
-                   fill=with_alpha(color, alpha))
-        x += widths[i]
+            colour, alpha = base_ink, 150
+        alpha = int(alpha * fade)
+        # Soft shadow only -- readability without a box.
+        d.text((x, baseline + max(2, size * 0.06)), word, font=fnt,
+               fill=with_alpha(shadow, int(alpha * 0.55)), anchor="ls")
+        d.text((x, baseline), word, font=fnt,
+               fill=with_alpha(colour, alpha), anchor="ls")
+        if idx == active:
+            uw = widths[i] * ease_out(word_frac)
+            uy = baseline + size * 0.16
+            ur = max(1, int(size * 0.035))
+            d.rounded_rectangle(
+                [x, uy, x + max(uw, 2 * ur + 2),
+                 uy + max(3, int(size * 0.07))],
+                radius=ur,
+                fill=with_alpha(active_ink, int(230 * fade)))
+        x += widths[i] + space

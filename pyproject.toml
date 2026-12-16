@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sceneforge"
-version = "2.1.0"
+version = "3.0.0"
 description = "Sentence-synced explainer videos rendered in pure Python: 9 styles (Vox, stickman, minimal, dark-tech, whiteboard, neon, newspaper, gradient-pop, neon-pop), karaoke captions, Shorts presets, -14 LUFS. No browser, no image model, no paid API."
 readme = "README.md"
 license = { text = "MIT" }

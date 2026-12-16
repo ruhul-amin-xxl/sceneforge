@@ -9,7 +9,9 @@ import re
 from dataclasses import dataclass, field
 
 SCENE_TYPES = ("headline", "stat", "comparison", "list", "quote",
-               "stickman", "chart", "title", "outro")
+               "stickman", "chart", "title", "outro",
+               "iso", "layers", "globe", "scale", "timeline",
+               "donut", "ranking", "flow")
 
 _NUMBER = re.compile(
     r"(\$?\d[\d,]*(?:\.\d+)?\s*(?:%|fps|million|billion|thousand|k|m|b|x|"
@@ -40,6 +42,13 @@ def split_sentences(text: str):
 
 def infer_kind(sentence: str) -> str:
     s = sentence.lower()
+    if any(w in s for w in ("timeline", "over the years", "history of")):
+        return "timeline"
+    if any(w in s for w in ("around the world", "global", "countries",
+                            "map", "route")):
+        return "globe"
+    if any(w in s for w in ("ranking", "ranked", "top five", "top 5")):
+        return "ranking"
     if " vs " in s or " versus " in s or "compared to" in s:
         return "comparison"
     if _NUMBER.search(sentence) and any(

@@ -13,6 +13,7 @@ import wave
 
 from PIL import Image, ImageDraw
 
+from . import advanced as A
 from . import draw as D
 from .styles import get_style
 
@@ -20,7 +21,7 @@ PRESETS = {
     "1080p": (1920, 1080), "720p": (1280, 720), "1440p": (2560, 1440),
     "shorts": (1080, 1920), "square": (1080, 1080), "vertical": (1080, 1920),
 }
-TRANSITIONS = ("fade", "wipe", "slide", "cut")
+TRANSITIONS = ("fade", "wipe", "slide", "cut", "zoom", "whip")
 
 
 def estimate_duration(text: str, wpm: int = 155) -> float:
@@ -122,29 +123,16 @@ def _headline_block(img, scene, style, progress, top_ratio=0.16,
 
 
 def _chapter_label(img, scene, style, index, total, progress):
-    """Top-left chapter chip: 03 / 12 + kicker or kind."""
+    """Quiet top-left chapter counter: plain small type, no chip/box."""
     w, h = img.size
-    p = D.entrance(progress, span=0.4, ease=D.ease_out)
+    p = D.ease_out(D.clamp01(progress * 2.5))
     if p <= 0:
         return
-    size = max(20, int(h * 0.026))
+    size = max(17, int(h * 0.021))
     label = f"{index + 1:02d} / {total:02d}"
     d = ImageDraw.Draw(img, "RGBA")
-    fnt = D.font("mono", size)
-    tw = d.textlength(label, font=fnt)
-    pw, ph = tw + size * 1.5, size * 1.9
-    x0 = w * 0.035 - (1 - p) * w * 0.05
-    y0 = h * 0.035
-    fill = style.panel if not style.dark else style.caption_bg
-    D.shadow_card(img, [x0, y0, x0 + pw, y0 + ph], radius=max(1, int(ph / 2) - 1),
-                  fill=fill, shadow_alpha=70, blur=10, offset=(0, 4),
-                  outline=D.with_alpha(style.accent2, 160), outline_width=2)
-    d = ImageDraw.Draw(img, "RGBA")
-    d.ellipse([x0 + size * 0.42, y0 + ph / 2 - size * 0.16,
-               x0 + size * 0.74, y0 + ph / 2 + size * 0.16],
-              fill=style.accent2)
-    d.text((x0 + size * 0.95, y0 + ph / 2), label, font=fnt,
-           fill=style.ink, anchor="lm")
+    d.text((w * 0.035, h * 0.034), label, font=D.font("mono", size),
+           fill=D.with_alpha(style.ink, int(130 * p)), anchor="la")
 
 
 def render_frame(scene, style, size, t, index=0, total=1):
@@ -155,7 +143,9 @@ def render_frame(scene, style, size, t, index=0, total=1):
     vertical = h > w
     kind = scene.kind
 
-    if kind == "title":
+    if kind in A.PAINTERS:
+        A.PAINTERS[kind](img, scene, style, progress, t)
+    elif kind == "title":
         _headline_block(img, scene, style, progress, top_ratio=0.36)
         # Animated ring + orbiting dots under the title.
         cx, cy = w / 2, h * (0.66 if not vertical else 0.62)
@@ -349,18 +339,14 @@ def render_frame(scene, style, size, t, index=0, total=1):
                           fill=style.accent2 if i % 2 else style.accent)
 
     _chapter_label(img, scene, style, index, total, progress)
-    # Progress bar: track + gradient-ish fill + end dot.
+    # Hairline progress bar: no track block, no end dot.
     d = ImageDraw.Draw(img, "RGBA")
-    bar_h = max(6, int(h * 0.009))
-    d.rectangle([0, 0, w, bar_h], fill=D.with_alpha(style.ink, 42))
+    bar_h = max(3, int(h * 0.004))
+    d.rectangle([0, 0, w, bar_h], fill=D.with_alpha(style.ink, 26))
     fill_w = w * ((index + progress) / max(total, 1))
     if fill_w > 2:
-        d.rectangle([0, 0, fill_w, bar_h], fill=style.accent2)
-        d.rectangle([0, 0, fill_w, bar_h // 2],
-                    fill=D.with_alpha((255, 255, 255), 70))
-        dr = bar_h * 1.15
-        d.ellipse([fill_w - dr, bar_h / 2 - dr, fill_w + dr, bar_h / 2 + dr],
-                  fill=style.accent, outline=style.ink, width=2)
+        d.rectangle([0, 0, fill_w, bar_h],
+                    fill=D.with_alpha(style.accent2, 210))
     D.captions(img, scene, progress, style)
     return img
 
@@ -382,6 +368,17 @@ def apply_transition(prev, current, kind, p):
         d = ImageDraw.Draw(out, "RGBA")
         d.rectangle([max(0, x - 4), 0, x + 4, h], fill=(255, 255, 255, 200))
         return out
+    if kind == "zoom":
+        scale = 1.0 + 0.10 * (1 - p)
+        zw, zh = int(w * scale), int(h * scale)
+        zoomed = prev.resize((zw, zh), Image.LANCZOS).crop(
+            ((zw - w) // 2, (zh - h) // 2, (zw + w) // 2, (zh + h) // 2))
+        return Image.blend(zoomed, current, p)
+    if kind == "whip":
+        offset = int(w * 0.22 * (1 - p) ** 2)
+        shifted = Image.new("RGB", (w, h))
+        shifted.paste(current, (offset, 0))
+        return Image.blend(prev, shifted, min(1.0, p * 1.6))
     if kind == "slide":
         offset = int(w * (1 - p))
         out = Image.new("RGB", (w, h))
@@ -466,27 +463,6 @@ def synth_pad(path, seconds, sample_rate=44100):
 
 
 
-def synth_pad(path, seconds, sample_rate=44100):
-    """Quiet copyright-free synth pad bed (original generated audio)."""
-    import struct
-    frames = int(seconds * sample_rate)
-    chords = [(110.0, 164.8, 220.0), (98.0, 146.8, 196.0),
-              (87.3, 130.8, 174.6), (98.0, 123.5, 164.8)]
-    with wave.open(path, "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sample_rate)
-        buf = bytearray()
-        for i in range(frames):
-            t = i / sample_rate
-            chord = chords[int(t // 4) % len(chords)]
-            fade = min(1.0, t / 1.5, max(0.0, (seconds - t) / 1.5))
-            val = sum(math.sin(2 * math.pi * f * t) for f in chord) / 3
-            val *= 0.10 * fade * (0.85 + 0.15 * math.sin(2 * math.pi * 0.1 * t))
-            buf += struct.pack("<h", int(max(-1, min(1, val)) * 32767))
-        wf.writeframes(bytes(buf))
-    return path
-
 
 
 def _loudnorm_filter(audio_inputs):
@@ -517,7 +493,7 @@ def _loudnorm_filter(audio_inputs):
 
 def render_video(scenes, out_path, style_name="vox", preset="1080p",
                  fps=30, audio_path=None, music=True, crf=18,
-                 transition="fade", transition_seconds=0.35):
+                 transition="fade", transition_seconds=0.35, supersample=2):
     style = get_style(style_name)
     size = PRESETS[preset]
     for scene in scenes:
@@ -567,16 +543,20 @@ def render_video(scenes, out_path, style_name="vox", preset="1080p",
         for index, scene in enumerate(scenes):
             frames = max(1, int(round(scene.duration * fps)))
             for f in range(frames):
-                frame = render_frame(scene, style, size, f / fps,
-                                     index, len(scenes))
+                if supersample and supersample > 1:
+                    big = (size[0] * supersample, size[1] * supersample)
+                    frame = render_frame(scene, style, big, f / fps,
+                                         index, len(scenes)).resize(
+                                             size, Image.LANCZOS)
+                else:
+                    frame = render_frame(scene, style, size, f / fps,
+                                         index, len(scenes))
                 if prev_frame is not None and f < trans_frames:
                     frame = apply_transition(
                         prev_frame, frame, transition,
                         (f + 1) / trans_frames)
                 if f == frames - 1:
-                    prev_frame = render_frame(
-                        scene, style, size, (frames - 1) / fps,
-                        index, len(scenes))
+                    prev_frame = frame
                 proc.stdin.write(frame.tobytes())
         proc.stdin.close()
     except BrokenPipeError:

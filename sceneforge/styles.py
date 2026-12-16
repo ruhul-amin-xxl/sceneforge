@@ -78,6 +78,20 @@ STYLES = {
         accent2=(20, 20, 40), caption_bg=(20, 16, 48),
         caption_ink=(255, 255, 255), caption_highlight=(255, 219, 38),
         texture="pop", headline_font="display", dark=True),
+    # Cinema documentary: deep slate, restrained cyan/red, no noise.
+    "cinema": Style(
+        name="cinema", bg=(10, 16, 26), bg2=(22, 34, 52),
+        panel=(20, 30, 46), ink=(238, 243, 248), accent=(94, 200, 235),
+        accent2=(255, 70, 85), caption_bg=(6, 10, 18),
+        caption_ink=(238, 243, 248), caption_highlight=(255, 209, 38),
+        texture="cinema", headline_font="display", dark=True),
+    # Cosmos flat-vector: deep space, warm star, pastel planets.
+    "cosmos": Style(
+        name="cosmos", bg=(16, 18, 48), bg2=(42, 24, 78),
+        panel=(28, 30, 66), ink=(245, 244, 255), accent=(255, 209, 102),
+        accent2=(118, 230, 200), caption_bg=(10, 10, 34),
+        caption_ink=(245, 244, 255), caption_highlight=(255, 209, 102),
+        texture="cosmos", headline_font="display", dark=True),
     # Neon x Gradient Pop mix: cyberpunk glow over a sunset gradient.
     "neonpop": Style(
         name="neonpop", bg=(24, 6, 52), bg2=(255, 94, 77),
@@ -96,7 +110,8 @@ def get_style(name: str) -> Style:
                "pop": "gradientpop", "gradient": "gradientpop",
                "cyberpunk": "neon", "glow": "neon",
                "neonpop": "neonpop", "mix": "neonpop",
-               "sunsetneon": "neonpop"}
+               "sunsetneon": "neonpop", "documentary": "cinema",
+               "fern": "cinema", "space": "cosmos", "kurz": "cosmos"}
     key = aliases.get(key, key)
     if key not in STYLES:
         raise ValueError(
