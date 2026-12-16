@@ -1,0 +1,51 @@
+name: Publish v3.0.0 (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download package
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download publish-v3-temp --pattern 'sceneforge-v3.0.0.zip' --repo "$GITHUB_REPOSITORY"
+      - name: Unpack over repo root
+        run: |
+          set -eux
+          ls -lh sceneforge-v3.0.0.zip
+          mkdir -p /tmp/pkg
+          unzip -q sceneforge-v3.0.0.zip -d /tmp/pkg
+          find /tmp/pkg -maxdepth 2 | sort | head -n 100
+          SRC=/tmp/pkg/sceneforge
+          if [ ! -f "$SRC/README.md" ] && [ -f /tmp/pkg/README.md ]; then SRC=/tmp/pkg; fi
+          test -f "$SRC/README.md"
+          echo "Source dir: $SRC"
+          grep -R "3.0.0" "$SRC/pyproject.toml" || true
+          grep -R "3.0.0" "$SRC/sceneforge/__init__.py" || true
+          test -f "$SRC/examples/cinema-showcase-voice.mp4"
+          grep -RilI "cinema" "$SRC" | head -n 20
+          echo "GTA content in package:"
+          grep -RilI "gta" "$SRC" || echo "none"
+          cp README.md /tmp/old-README.md || true
+          grep -o "https://github.com/user-attachments/assets/[0-9a-f-]*" /tmp/old-README.md > /tmp/embeds.txt || true
+          wc -l /tmp/embeds.txt
+          rsync -a --delete --exclude ".git" --exclude ".github/workflows/publish-v3.yml" "$SRC"/ ./
+          rm -f sceneforge-v3.0.0.zip .github/workflows/publish-v3.yml
+          if [ -s /tmp/embeds.txt ] && ! grep -q "user-attachments" README.md; then
+            printf "\n\n## Watch the style examples\n\nPlayable inline:\n" >> README.md
+            while IFS= read -r url; do printf "\n%s\n" "$url" >> README.md; done < /tmp/embeds.txt
+            echo "Restored README video embeds"
+          fi
+          grep -c "user-attachments" README.md || true
+          ls examples/
+          git status --short
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Release SceneForge v3.0.0 (cinema style)"
+          git push
